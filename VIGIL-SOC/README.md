@@ -19,3 +19,31 @@ An AI-assisted Security Operations application built on top of the existing SOC 
 6. Dashboard, reports and tests.
 
 See the subfolders for module ownership and implementation notes.
+
+## Current status (updated 17 Dec 2026)
+
+| Component | Status |
+|---|---|
+| Config (`config/settings.py`) | implemented, unit-tested |
+| Wazuh indexer connector (read-only) | implemented; **live path not yet tested against the lab** |
+| Sample-alert mode (synthetic data) | implemented, labelled `sample` in the UI |
+| Ollama connector (explain-only) | implemented with mocked tests; **not yet run against a real model** |
+| Streamlit dashboard (`app/app.py`) | written; **not yet launched** |
+| MISP, Sophos, reports, incidents | planned |
+
+## Run (Windows PowerShell, from this folder)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pytest                      # unit tests, no lab needed
+copy .env.example .env      # then edit
+streamlit run app/app.py
+```
+
+## Home Dell checklist
+1. Install Ollama, `ollama pull <small 3B model>`, set `OLLAMA_MODEL` in `.env`.
+2. Create a read-only Wazuh indexer user; set `WAZUH_INDEXER_*`, `WAZUH_CA_CERT`, `VIGIL_DATA_MODE=live`.
+3. Run an authorised nmap scan from Kali; confirm the alert shows in the table with the same rule ID/time as the Wazuh dashboard.
+4. Click "Analyse with Ollama" on that alert; check the output separates facts from hypotheses.

@@ -1,0 +1,15 @@
+[
+  {"id": "SYNTH-1", "timestamp": "2026-12-17T10:00:00.000+0000",
+   "rule": {"id": "100001", "level": 12, "description": "SYNTHETIC: Encoded PowerShell command",
+            "groups": ["windows", "sysmon"], "mitre": {"id": ["T1027", "T1059.001"], "tactic": ["Defense Evasion", "Execution"]}},
+   "agent": {"id": "001", "name": "win-victim", "ip": "192.168.56.10"}},
+  {"id": "SYNTH-2", "timestamp": "2026-12-17T10:05:00.000+0000",
+   "rule": {"id": "5712", "level": 10, "description": "SYNTHETIC: sshd brute force attempt",
+            "groups": ["sshd", "authentication_failures"], "mitre": {"id": ["T1110"], "tactic": ["Credential Access"]}},
+   "agent": {"id": "002", "name": "linux-endpoint", "ip": "192.168.56.15"}},
+  {"id": "SYNTH-3", "timestamp": "2026-12-17T10:07:00.000+0000",
+   "rule": {"id": "100002", "level": 3, "description": "SYNTHETIC: PowerShell process created"},
+   "agent": {"id": "001", "name": "win-victim"}},
+  {"id": "SYNTH-4", "timestamp": "2026-12-17T10:08:00.000+0000",
+   "rule": {"id": "100003", "level": "bad"}}
+]
