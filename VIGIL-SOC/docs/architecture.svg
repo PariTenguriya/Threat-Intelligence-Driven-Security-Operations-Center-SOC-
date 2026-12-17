@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff4d6d"/></marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+    <marker id="aV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker>
+    <marker id="aX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#0b1120"/>
+  <text x="600" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#e2e8f0">VIGIL-SOC: what we are building on top of the existing lab</text>
+  <text x="600" y="58" text-anchor="middle" font-size="13" fill="#94a3b8">Kali attacks Windows, Wazuh detects, VIGIL-SOC reads alerts read-only, enriches with MISP, explains with a local model, analyst decides</text>
+
+  <!-- LAB -->
+  <rect x="30" y="80" width="640" height="560" rx="14" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="50" y="104" font-size="14" font-weight="700" fill="#22d3ee">EXISTING LAB (unchanged): VMware host-only network 192.168.56.0/24</text>
+
+  <rect x="50" y="120" width="170" height="80" rx="10" fill="#2a1118" stroke="#ff4d6d"/>
+  <text x="135" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#ff4d6d">Kali Linux</text>
+  <text x="135" y="166" text-anchor="middle" font-size="12" fill="#cbd5e1">attacker, no agent</text>
+  <text x="135" y="184" text-anchor="middle" font-size="12" fill="#94a3b8">192.168.56.20</text>
+
+  <rect x="250" y="120" width="170" height="80" rx="10" fill="#0e1c2e" stroke="#38bdf8"/>
+  <text x="335" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#38bdf8">Windows victim</text>
+  <text x="335" y="166" text-anchor="middle" font-size="12" fill="#cbd5e1">Sysmon + Wazuh agent</text>
+  <text x="335" y="184" text-anchor="middle" font-size="12" fill="#94a3b8">192.168.56.10</text>
+
+  <rect x="450" y="120" width="190" height="80" rx="10" fill="#111827" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="545" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#94a3b8">Ubuntu endpoint</text>
+  <text x="545" y="166" text-anchor="middle" font-size="12" fill="#94a3b8">documented, not verified</text>
+  <text x="545" y="184" text-anchor="middle" font-size="12" fill="#64748b">192.168.56.15</text>
+
+  <path d="M220 160 H250" stroke="#ff4d6d" stroke-width="2.5" fill="none" marker-end="url(#aR)"/>
+  <text x="235" y="182" text-anchor="middle" font-size="10" fill="#ff4d6d">attack</text>
+
+  <rect x="50" y="320" width="170" height="90" rx="10" fill="#111827" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="135" y="348" text-anchor="middle" font-size="15" font-weight="700" fill="#94a3b8">Sophos firewall</text>
+  <text x="135" y="368" text-anchor="middle" font-size="12" fill="#94a3b8">PLANNED</text>
+  <text x="135" y="386" text-anchor="middle" font-size="12" fill="#64748b">syslog UDP 5514, unverified</text>
+
+  <rect x="440" y="250" width="210" height="100" rx="10" fill="#1a1433" stroke="#a78bfa" stroke-width="2"/>
+  <text x="545" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#a78bfa">Wazuh</text>
+  <text x="545" y="298" text-anchor="middle" font-size="12" fill="#cbd5e1">manager + indexer + dashboard</text>
+  <text x="545" y="316" text-anchor="middle" font-size="12" fill="#94a3b8">192.168.56.5</text>
+  <text x="545" y="336" text-anchor="middle" font-size="12" fill="#34d399">working (your screenshots)</text>
+
+  <rect x="440" y="420" width="210" height="100" rx="10" fill="#0d2219" stroke="#34d399" stroke-width="2"/>
+  <text x="545" y="448" text-anchor="middle" font-size="16" font-weight="700" fill="#34d399">MISP</text>
+  <text x="545" y="468" text-anchor="middle" font-size="12" fill="#cbd5e1">threat intel, IOC feeds</text>
+  <text x="545" y="486" text-anchor="middle" font-size="12" fill="#94a3b8">192.168.56.6</text>
+  <text x="545" y="506" text-anchor="middle" font-size="12" fill="#f5c542">needs repair (network/DNS)</text>
+
+  <path d="M335 200 V285 H440" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#aB)"/>
+  <text x="345" y="245" font-size="11" fill="#38bdf8">logs, TCP 1514</text>
+  <path d="M545 200 V250" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#aX)"/>
+  <path d="M220 365 H330 V335 H440" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#aX)"/>
+  <path d="M545 350 V420" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#aX)"/>
+  <text x="555" y="388" font-size="11" fill="#94a3b8">old custom-misp.py (partial)</text>
+
+  <text x="50" y="560" font-size="12" fill="#94a3b8">Not in the lab and not planned now: Suricata, other sensors.</text>
+  <text x="50" y="580" font-size="12" fill="#94a3b8">Nothing inside the lab is modified by VIGIL-SOC.</text>
+
+  <!-- HOST -->
+  <rect x="720" y="80" width="450" height="560" rx="14" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="740" y="104" font-size="14" font-weight="700" fill="#a78bfa">NEW: Dell laptop (Windows host)</text>
+
+  <rect x="745" y="120" width="400" height="250" rx="12" fill="#101a30" stroke="#22d3ee" stroke-width="2"/>
+  <text x="945" y="148" text-anchor="middle" font-size="18" font-weight="800" fill="#22d3ee">VIGIL-SOC (Streamlit app)</text>
+  <text x="765" y="176" font-size="12.5" fill="#e2e8f0">Overview  |  Threat Monitoring  |  AI Analyst</text>
+  <text x="765" y="196" font-size="12.5" fill="#e2e8f0">Threat Intelligence  |  Incidents  |  Integrations</text>
+  <line x1="765" y1="210" x2="1125" y2="210" stroke="#1f2a44"/>
+  <text x="765" y="232" font-size="12.5" fill="#cbd5e1">Wazuh connector (read-only)</text>
+  <text x="765" y="252" font-size="12.5" fill="#cbd5e1">MISP client + IOC extraction</text>
+  <text x="765" y="272" font-size="12.5" fill="#cbd5e1">Ollama client (explain-only)</text>
+  <text x="765" y="292" font-size="12.5" fill="#cbd5e1">Incident workflow + audit trail + report generator</text>
+  <text x="765" y="326" font-size="12" fill="#f5c542">Code status: built, tested on SAMPLE data only.</text>
+  <text x="765" y="346" font-size="12" fill="#f5c542">Not yet connected to the real lab.</text>
+
+  <rect x="745" y="410" width="190" height="86" rx="10" fill="#1a1433" stroke="#a78bfa"/>
+  <text x="840" y="438" text-anchor="middle" font-size="15" font-weight="700" fill="#a78bfa">Ollama</text>
+  <text x="840" y="458" text-anchor="middle" font-size="12" fill="#cbd5e1">local small model</text>
+  <text x="840" y="476" text-anchor="middle" font-size="12" fill="#f5c542">to install on Dell</text>
+
+  <rect x="955" y="410" width="190" height="86" rx="10" fill="#111827" stroke="#94a3b8"/>
+  <text x="1050" y="438" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">Local files</text>
+  <text x="1050" y="458" text-anchor="middle" font-size="12" fill="#cbd5e1">data/incidents, reports/</text>
+  <text x="1050" y="476" text-anchor="middle" font-size="12" fill="#94a3b8">git-ignored, never pushed</text>
+
+  <rect x="745" y="530" width="400" height="86" rx="10" fill="#2a2208" stroke="#f5c542" stroke-width="2"/>
+  <text x="945" y="560" text-anchor="middle" font-size="16" font-weight="700" fill="#f5c542">SOC analyst (you) decides</text>
+  <text x="945" y="581" text-anchor="middle" font-size="12" fill="#e2e8f0">AI only suggests. Containment is a human, manual action.</text>
+  <text x="945" y="599" text-anchor="middle" font-size="12" fill="#94a3b8">The app records decisions; it never executes response actions.</text>
+
+  <!-- cross arrows -->
+  <path d="M650 300 H745" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#aV)"/>
+  <text x="698" y="290" text-anchor="middle" font-size="10.5" fill="#a78bfa">alerts</text>
+  <text x="698" y="318" text-anchor="middle" font-size="10" fill="#94a3b8">read-only</text>
+  <path d="M745 345 H700 V470 H650" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#aG)" stroke-dasharray="0"/>
+  <text x="708" y="415" font-size="11" fill="#34d399">IOC lookups</text>
+  <text x="708" y="431" font-size="10.5" fill="#94a3b8">REST, HTTPS</text>
+  <path d="M840 370 V410" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#aV)"/>
+  <path d="M1050 370 V410" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#aX)"/>
+
+  <!-- legend -->
+  <text x="40" y="676" font-size="13" font-weight="700" fill="#e2e8f0">How to read this</text>
+  <line x1="40" y1="694" x2="80" y2="694" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="90" y="698" font-size="12" fill="#cbd5e1">exists / part of the plan now</text>
+  <line x1="320" y1="694" x2="360" y2="694" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="370" y="698" font-size="12" fill="#cbd5e1">planned or not verified</text>
+  <text x="40" y="722" font-size="12" fill="#f5c542">Nothing is called "verified" until it works end-to-end on your Dell with a real attack.</text>
+</svg>
