@@ -1,0 +1,21 @@
+title: New Service Installed
+id: 6cbcbbe1-57b7-56cc-9961-e3d8c43ab9fa
+status: experimental
+description: System Event ID 7045.
+references:
+- PDF 03-Detection-Engineering, section 10.10
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.persistence
+- attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+falsepositives:
+- Legitimate software installs; check ImagePath
+level: high

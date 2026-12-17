@@ -1,0 +1,22 @@
+title: Windows Failed Logon
+id: 1de11113-8e18-54e0-871b-5dc23a12020b
+status: experimental
+description: Single failed logon (Event ID 4625). Precursor telemetry; escalate only when aggregated (see
+  10.5).
+references:
+- PDF 03-Detection-Engineering, section 10.3
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.credential-access
+- attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+- Users mistyping passwords
+level: informational

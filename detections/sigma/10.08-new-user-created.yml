@@ -1,0 +1,21 @@
+title: New User Account Created
+id: 87d2985d-6463-5b83-a062-ae47bfb095e4
+status: experimental
+description: Windows Security Event ID 4720.
+references:
+- PDF 03-Detection-Engineering, section 10.8
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.persistence
+- attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+- Legitimate IT onboarding
+level: medium

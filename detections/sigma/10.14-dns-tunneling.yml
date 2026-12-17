@@ -1,0 +1,47 @@
+title: DNS Query With Long Hex Subdomain
+name: dns_long_hex_subdomain
+id: 0a2e7980-547a-57f6-907a-f4bb64091161
+status: experimental
+description: Zeek dns.log query beginning with a 32+ character hex label. Base rule for the volume correlation
+  below.
+references:
+- PDF 03-Detection-Engineering, section 10.14
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.command-and-control
+- attack.t1071.004
+logsource:
+  product: zeek
+  service: dns
+detection:
+  selection:
+    query|re: ^[a-f0-9]{32,}\.
+  condition: selection
+falsepositives:
+- CDN, telemetry and certificate-transparency hostnames
+level: low
+---
+title: Possible DNS Tunneling (30+ long-hex queries from one source in 1 minute)
+id: 504c60a3-ccb1-5692-be7e-953417c499d0
+status: experimental
+description: Replaces the legacy 'count(by=src_ip) > 30' aggregation from the PDF.
+references:
+- PDF 03-Detection-Engineering, section 10.14
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.command-and-control
+- attack.t1071.004
+correlation:
+  type: event_count
+  rules:
+  - dns_long_hex_subdomain
+  group-by:
+  - src_ip
+  timespan: 1m
+  condition:
+    gte: 30
+falsepositives:
+- Baseline normal DNS before enabling
+level: high

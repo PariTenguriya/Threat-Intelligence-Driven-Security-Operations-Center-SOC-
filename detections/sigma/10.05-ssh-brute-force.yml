@@ -1,0 +1,48 @@
+title: SSH Failed Password
+name: ssh_failed_password
+id: 95d85f4b-8440-5d89-8283-c5085a55da53
+status: experimental
+description: Single sshd 'Failed password' event. Base rule for the 10.5 brute-force correlation below.
+references:
+- PDF 03-Detection-Engineering, section 10.5
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.credential-access
+- attack.t1110.001
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains: Failed password
+  condition: selection
+falsepositives:
+- Mistyped passwords
+level: low
+---
+title: SSH Brute Force (10+ failures from one source in 5 minutes)
+id: 83b5078c-fcb6-5582-a490-1596c929ee9b
+status: experimental
+description: Replaces the legacy 'count(by=src_ip) > 10' aggregation from the PDF with a Sigma correlation
+  rule.
+references:
+- PDF 03-Detection-Engineering, section 10.5
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.credential-access
+- attack.t1110.001
+correlation:
+  type: event_count
+  rules:
+  - ssh_failed_password
+  group-by:
+  - src_ip
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+- Misconfigured jobs with stale credentials
+- Vulnerability scanners
+level: high

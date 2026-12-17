@@ -1,0 +1,25 @@
+title: Suspicious Privilege Escalation Commands via cmd
+id: e643f073-bfb4-5fc3-92ec-36aa9c8ce7cd
+status: experimental
+description: 'whoami /priv or runas /user: launched from cmd.exe.'
+references:
+- PDF 03-Detection-Engineering, section 10.7
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.privilege-escalation
+- attack.t1548
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith: \cmd.exe
+  selection_cmd:
+    CommandLine|contains:
+    - whoami /priv
+    - 'runas /user:'
+  condition: selection_parent and selection_cmd
+falsepositives:
+- Legitimate admin troubleshooting
+level: high

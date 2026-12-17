@@ -1,0 +1,31 @@
+title: Encoded PowerShell Command
+id: 44973773-e024-562d-a945-ee47fa6180f8
+status: experimental
+description: 'PowerShell launched with an encoding flag. NOTE: the ''-e '' pattern is broad; expect noise
+  and tune.'
+references:
+- PDF 03-Detection-Engineering, section 10.2
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.defense-evasion
+- attack.execution
+- attack.t1027
+- attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+  selection_cmd:
+    CommandLine|contains:
+    - -enc
+    - -EncodedCommand
+    - '-e '
+  condition: selection_img and selection_cmd
+falsepositives:
+- SCCM/Intune deployment scripts using encoded commands
+level: high

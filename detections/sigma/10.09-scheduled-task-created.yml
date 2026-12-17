@@ -1,0 +1,21 @@
+title: Scheduled Task Created
+id: c1b1681a-a3ec-5f38-a7a0-06dd4e384f52
+status: experimental
+description: Windows Security Event ID 4698 (requires Object Access auditing of Other Object Access Events).
+references:
+- PDF 03-Detection-Engineering, section 10.9
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+  condition: selection
+falsepositives:
+- Software installers registering update tasks
+level: high

@@ -1,0 +1,48 @@
+<!--
+  Sophos detections 10.18 to 10.20 from 03-Detection-Engineering.pdf.
+  Change vs the PDF: base rules (110109, 110103) are placed BEFORE the frequency rules that
+  reference them via if_matched_sid; rule logic is otherwise unchanged.
+  STATUS: UNTESTED. Depends on wazuh/decoders/sophos_decoders.xml. Test with wazuh-logtest.
+  Rule 110103 uses a loose VPN match (see decoder note); 110111 can only fire once 110103 matches.
+  Install to /var/ossec/etc/rules/local_rules.xml (custom IDs 110xxx are in the user range).
+-->
+<group name="sophos,">
+
+  <!-- 10.18 Firewall/Admin authentication failure. MITRE T1110 -->
+  <rule id="110106" level="8">
+    <decoded_as>sophos-firewall</decoded_as>
+    <field name="sophos.log_component">Firewall Authentication</field>
+    <field name="sophos.status">Failed</field>
+    <description>Sophos: authentication failure for $(dstuser) from $(srcip)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+  <!-- 10.19 Perimeter deny burst. Base rule first, then the 15 in 60s escalation. MITRE T1595.001 -->
+  <rule id="110109" level="3">
+    <decoded_as>sophos-firewall</decoded_as>
+    <field name="sophos.log_component">Firewall Rule</field>
+    <field name="sophos.status">Deny</field>
+    <description>Sophos: firewall rule denied a connection</description>
+  </rule>
+
+  <rule id="110110" level="6" frequency="15" timeframe="60">
+    <if_matched_sid>110109</if_matched_sid>
+    <description>Sophos: possible external port scan, 15+ denied connections from $(srcip) in 60s</description>
+    <mitre><id>T1595.001</id></mitre>
+  </rule>
+
+  <!-- 10.20 SSL VPN brute force. Base rule first, then the 8 in 300s escalation. MITRE T1110.001 -->
+  <rule id="110103" level="3">
+    <decoded_as>sophos-firewall</decoded_as>
+    <field name="sophos.log_component">VPN</field>
+    <description>Sophos: VPN connection event, component=$(sophos.log_component), from $(srcip)</description>
+  </rule>
+
+  <rule id="110111" level="10" frequency="8" timeframe="300">
+    <if_matched_sid>110103</if_matched_sid>
+    <same_source_ip />
+    <description>Sophos: SSL VPN brute force, 8+ attempts from $(srcip) in 5 minutes</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+</group>

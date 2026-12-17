@@ -1,0 +1,24 @@
+title: PowerShell Process Execution
+id: d1aaa2d0-e233-57f9-a4aa-f8e0f1682e8f
+status: experimental
+description: 'Baseline visibility rule: any PowerShell process creation. Informational; feeds more specific
+  rules.'
+references:
+- PDF 03-Detection-Engineering, section 10.1
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+  condition: selection
+falsepositives:
+- Legitimate admin scripts, scheduled maintenance, installers (very high)
+level: low

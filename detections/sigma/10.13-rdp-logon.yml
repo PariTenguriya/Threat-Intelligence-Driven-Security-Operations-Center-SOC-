@@ -1,0 +1,22 @@
+title: RDP Logon
+id: 9ee454e8-7520-56ca-8b3a-340e6f5f99a0
+status: experimental
+description: Event ID 4624 with LogonType 10 (RemoteInteractive).
+references:
+- PDF 03-Detection-Engineering, section 10.13
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.lateral-movement
+- attack.t1021.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  condition: selection
+falsepositives:
+- Legitimate admin remote sessions
+level: medium

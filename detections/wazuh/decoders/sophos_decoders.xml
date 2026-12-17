@@ -1,0 +1,36 @@
+<!--
+  Sophos Firewall decoders, transcribed from 08-Sophos-Firewall-Integration.pdf (section 4).
+  Repairs vs the PDF: (1) line wraps that split regexes / <order> lists were rejoined;
+  (2) double hyphens inside comments were removed (they make an XML comment invalid).
+  STATUS: UNTESTED. Validate with wazuh-logtest against a real captured Sophos syslog line
+  (tcpdump on UDP 5514) before trusting. Install to /var/ossec/etc/decoders/local_decoder.xml.
+-->
+<!-- Parent: matches any Sophos Firewall syslog line -->
+<decoder name="sophos-firewall">
+  <prematch>device="SFW"</prematch>
+</decoder>
+
+<!-- Child: Firewall/Admin authentication events (WebAdmin, User Portal, local CLI auth) -->
+<decoder name="sophos-auth">
+  <parent>sophos-firewall</parent>
+  <regex type="pcre2">log_type="([^"]+)" log_component="(Firewall Authentication)" log_subtype="([^"]+)" status="([^"]+)" priority=\S+ user_name="([^"]*)".+?src_ip=(\d+\.\d+\.\d+\.\d+)</regex>
+  <order>sophos.log_type,sophos.log_component,sophos.log_subtype,sophos.status,dstuser,srcip</order>
+</decoder>
+
+<!-- Child: Firewall Rule allow/deny events -->
+<decoder name="sophos-fwrule">
+  <parent>sophos-firewall</parent>
+  <regex type="pcre2">log_type="([^"]+)" log_component="(Firewall Rule)" log_subtype="([^"]+)" status="([^"]+)".+?src_ip=(\d+\.\d+\.\d+\.\d+) src_country_code=\S* dst_ip=(\d+\.\d+\.\d+\.\d+).+?srczone="([^"]*)"</regex>
+  <order>sophos.log_type,sophos.log_component,sophos.log_subtype,sophos.status,srcip,dstip,sophos.srczone</order>
+</decoder>
+
+<!--
+  Child: VPN connection events. BEST EFFORT: no authoritative sample of the Sophos VPN
+  log_component value was found, so this matches any log_component containing "VPN".
+  Narrow it to the exact value once confirmed with wazuh-logtest.
+-->
+<decoder name="sophos-vpn">
+  <parent>sophos-firewall</parent>
+  <regex type="pcre2">log_type="([^"]+)" log_component="([^"]*[Vv][Pp][Nn][^"]*)" log_subtype="([^"]+)" status="([^"]+)".+?src_ip=(\d+\.\d+\.\d+\.\d+)</regex>
+  <order>sophos.log_type,sophos.log_component,sophos.log_subtype,sophos.status,srcip</order>
+</decoder>

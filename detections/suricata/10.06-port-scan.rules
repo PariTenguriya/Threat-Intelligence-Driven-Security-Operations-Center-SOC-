@@ -1,0 +1,4 @@
+# Detection 10.6 Port Scan (T1046), from 03-Detection-Engineering.pdf.
+# STATUS: UNTESTED. Requires Suricata, which is NOT part of the documented lab; install and test first.
+# Whitelist your own vulnerability-scanner IPs.
+alert tcp any any -> $HOME_NET any (msg:"Possible Port Scan Detected"; flags:S; threshold:type both, track by_src, count 15, seconds 60; classtype:attempted-recon; sid:1000001; rev:1;)

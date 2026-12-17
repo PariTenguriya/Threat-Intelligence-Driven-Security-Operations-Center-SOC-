@@ -1,0 +1,27 @@
+title: LSASS Process Access
+id: a41648f7-dbff-523f-8be0-51451a834ebc
+status: experimental
+description: Sysmon Event ID 10 with memory-read access masks against lsass.exe. Exclude known AV/EDR
+  SourceImage paths before production use.
+references:
+- PDF 03-Detection-Engineering, section 10.12
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.credential-access
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: \lsass.exe
+    GrantedAccess:
+    - '0x1010'
+    - '0x1410'
+    - '0x1438'
+    - '0x143a'
+  condition: selection
+falsepositives:
+- AV/EDR engines accessing LSASS
+level: critical

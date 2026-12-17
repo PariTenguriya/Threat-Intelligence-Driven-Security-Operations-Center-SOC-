@@ -1,0 +1,32 @@
+title: Reverse Shell Indicator
+id: b5d650bb-a916-523e-8bf4-68d11833e53e
+status: experimental
+description: Shell/interpreter process making a network connection to a common attacker default port (Sysmon
+  Event ID 3). Starting heuristic only; attackers use arbitrary ports.
+references:
+- PDF 03-Detection-Engineering, section 10.15
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.execution
+- attack.command-and-control
+- attack.t1059
+- attack.t1071
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \bash
+    - \nc.exe
+    DestinationPort:
+    - 4444
+    - 1234
+    - 9001
+  condition: selection
+falsepositives:
+- Tune the port list to your environment
+level: critical

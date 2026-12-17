@@ -1,0 +1,24 @@
+title: Mimikatz-style Command Line Indicators
+id: 72257448-01ba-5a65-bc88-4039c2e4f61c
+status: experimental
+description: Command-line module syntax typically used by Mimikatz.
+references:
+- PDF 03-Detection-Engineering, section 10.11
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.credential-access
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - 'sekurlsa::'
+    - 'lsadump::'
+    - privilege::debug
+  condition: selection
+falsepositives:
+- Authorised red-team or pentest activity
+level: critical

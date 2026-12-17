@@ -1,0 +1,27 @@
+title: Web Server Spawning Shell Process
+id: f71eece9-7dea-5bc6-b6e7-f0562e2e69bd
+status: experimental
+description: Web server worker process spawning cmd or PowerShell (web shell pattern).
+references:
+- PDF 03-Detection-Engineering, section 10.16
+author: Pari Tenguriya
+date: '2026-12-17'
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    ParentImage|endswith:
+    - \w3wp.exe
+    - \httpd.exe
+    - \nginx.exe
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+  condition: selection
+falsepositives:
+- Legacy CGI applications
+level: critical

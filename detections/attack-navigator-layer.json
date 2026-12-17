@@ -1,0 +1,89 @@
+{
+  "name": "VIGIL-SOC detection coverage (written rules, NOT validated on logs)",
+  "versions": {
+    "navigator": "5.0.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques with a written (untested) detection file in detections/.",
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 2,
+      "comment": "Mimikatz-style Command Line Indicators; LSASS Process Access"
+    },
+    {
+      "techniqueID": "T1021.001",
+      "score": 1,
+      "comment": "RDP Logon"
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 1,
+      "comment": "Encoded PowerShell Command"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "comment": "Scheduled Task Created"
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 1,
+      "comment": "Reverse Shell Indicator"
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 2,
+      "comment": "PowerShell Process Execution; Encoded PowerShell Command"
+    },
+    {
+      "techniqueID": "T1071",
+      "score": 1,
+      "comment": "Reverse Shell Indicator"
+    },
+    {
+      "techniqueID": "T1071.004",
+      "score": 2,
+      "comment": "DNS Query With Long Hex Subdomain; Possible DNS Tunneling (30+ long-hex queries from one source in 1 minute)"
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 1,
+      "comment": "Windows Failed Logon"
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 2,
+      "comment": "SSH Failed Password; SSH Brute Force (10+ failures from one source in 5 minutes)"
+    },
+    {
+      "techniqueID": "T1136",
+      "score": 1,
+      "comment": "New User Account Created"
+    },
+    {
+      "techniqueID": "T1505.003",
+      "score": 1,
+      "comment": "Web Server Spawning Shell Process"
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "comment": "New Service Installed"
+    },
+    {
+      "techniqueID": "T1548",
+      "score": 1,
+      "comment": "Suspicious Privilege Escalation Commands via cmd"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#22d3ee"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  }
+}
