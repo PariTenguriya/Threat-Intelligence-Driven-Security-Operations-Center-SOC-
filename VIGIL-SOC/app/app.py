@@ -68,3 +68,35 @@ with right:
             st.caption(f"Model: {res.model}. {res.note}")
         except OllamaError as exc:
             st.error(str(exc))
+
+# ---- Incident workspace (records analyst decisions; performs NO response actions) ----
+from backend.incident_service import IncidentService
+from core.incident import TRANSITIONS
+
+st.divider()
+st.header("Incident workspace")
+svc = IncidentService()
+analyst = st.sidebar.text_input("Analyst name", "analyst")
+if st.button("Open incident from selected alert"):
+    inc = svc.create_from_alert(alert, analyst)
+    st.session_state["inc"] = inc.incident_id
+
+incidents = svc.list()
+if incidents:
+    ids = [x.incident_id for x in incidents]
+    cur = st.session_state.get("inc", ids[-1])
+    sel = st.selectbox("Incident", ids, index=ids.index(cur) if cur in ids else 0,
+                       format_func=lambda k: f"{k} | {svc.get(k).status} | {svc.get(k).title}")
+    inc = svc.get(sel)
+    st.write(f"**{inc.title}**: severity {inc.severity}, status `{inc.status}`")
+    new_status = st.selectbox("Change status", sorted(TRANSITIONS[inc.status]))
+    if st.button("Apply status"):
+        inc.set_status(new_status, analyst); svc.save(inc); st.rerun()
+    note = st.text_area("Add note")
+    if st.button("Save note") and note.strip():
+        inc.add_note(note, analyst); svc.save(inc); st.rerun()
+    st.caption("Containment is a human decision made outside this app; it is only recorded here.")
+    st.subheader("Audit trail")
+    st.table([vars(a) for a in inc.audit])
+else:
+    st.info("No incidents yet.")
