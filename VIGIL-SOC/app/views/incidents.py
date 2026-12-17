@@ -68,3 +68,23 @@ def render(alerts, settings) -> None:
                         f'{escape(s["text"])}</div>', unsafe_allow_html=True)
     st.markdown("##### Audit trail")
     st.dataframe(pd.DataFrame([vars(e) for e in inc.audit]), hide_index=True, width="stretch")
+
+    st.markdown("##### Report")
+    from backend.connectors.misp_client import MispClient
+    from backend.ioc_service import IocService
+    from backend.report_service import ReportService
+    ioc = IocService(MispClient(settings))
+    use_intel = st.checkbox("Include live MISP lookups for linked alerts", value=False,
+                            disabled=not ioc.configured,
+                            help="MISP is not configured" if not ioc.configured else None)
+    if st.button("Generate report"):
+        rs = ReportService(ioc_service=ioc)
+        md = rs.generate(inc, alerts, include_intel=use_intel)
+        st.session_state["report"] = (inc.incident_id, md, str(rs.save(inc, md)))
+    rep = st.session_state.get("report")
+    if rep and rep[0] == inc.incident_id:
+        st.caption(f"Saved locally: {rep[2]}")
+        st.download_button("Download report (.md)", rep[1], file_name=f"incident-{inc.incident_id}.md",
+                           mime="text/markdown")
+        with st.expander("Preview", expanded=True):
+            st.markdown(rep[1])

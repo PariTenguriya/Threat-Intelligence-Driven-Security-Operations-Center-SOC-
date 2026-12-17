@@ -34,3 +34,15 @@ def test_open_incident_flow():
     [b for b in at.button if b.label == "Open incident"][0].click().run()
     assert not at.exception
     assert any(b.label == "Apply status" for b in at.button)
+
+
+def test_generate_report_flow(monkeypatch, tmp_path):
+    monkeypatch.setattr("backend.report_service.ROOT", tmp_path)
+    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=60)
+    at.session_state["page"] = "Incidents"
+    at.run()
+    [b for b in at.button if b.label == "Open incident"][0].click().run()
+    [b for b in at.button if b.label == "Generate report"][0].click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    files = list((tmp_path / "reports").glob("incident-*.md"))
+    assert len(files) == 1 and "SAMPLE DATA" in files[0].read_text(encoding="utf-8")
