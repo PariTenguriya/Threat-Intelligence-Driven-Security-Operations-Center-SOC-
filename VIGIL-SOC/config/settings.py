@@ -32,6 +32,11 @@ class Settings:
     ollama_model: str
     ollama_timeout: int
     timeout: int
+    misp_url: str
+    misp_api_key: str
+    misp_verify_tls: bool
+    misp_ca_cert: str
+    misp_timeout: int
 
     @classmethod
     def load(cls, env_file: Path | None = None) -> "Settings":
@@ -48,4 +53,9 @@ class Settings:
             ollama_model=g("OLLAMA_MODEL", ""),
             ollama_timeout=int(g("OLLAMA_TIMEOUT", "180")),
             timeout=int(g("WAZUH_TIMEOUT", "10")),
+            misp_url=g("MISP_URL", ""),
+            misp_api_key=g("MISP_API_KEY", ""),
+            misp_verify_tls=g("MISP_VERIFY_TLS", "true").lower() != "false",
+            misp_ca_cert=g("MISP_CA_CERT", ""),
+            misp_timeout=int(g("MISP_TIMEOUT", "10")),
         )

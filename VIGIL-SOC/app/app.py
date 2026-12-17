@@ -28,7 +28,10 @@ try:
     st.sidebar.success(f"Ollama: reachable ({len(models)} models)")
 except OllamaError:
     st.sidebar.error("Ollama: not reachable")
-st.sidebar.info("MISP: planned (not integrated)")
+if settings.misp_url and settings.misp_api_key:
+    st.sidebar.info("MISP: configured (not verified until a live lookup succeeds)")
+else:
+    st.sidebar.info("MISP: not configured")
 
 limit = st.sidebar.slider("Max alerts", 10, 500, 100)
 min_level = st.sidebar.slider("Minimum rule level", 0, 15, 0)
@@ -68,6 +71,11 @@ with right:
             st.caption(f"Model: {res.model}. {res.note}")
         except OllamaError as exc:
             st.error(str(exc))
+
+from modules import threat_intel
+
+st.divider()
+threat_intel.render(alert, settings)
 
 # ---- Incident workspace (records analyst decisions; performs NO response actions) ----
 from backend.incident_service import IncidentService

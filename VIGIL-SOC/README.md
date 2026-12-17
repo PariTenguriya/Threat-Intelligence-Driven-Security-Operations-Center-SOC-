@@ -29,7 +29,9 @@ See the subfolders for module ownership and implementation notes.
 | Sample-alert mode (synthetic data) | implemented, labelled `sample` in the UI |
 | Ollama connector (explain-only) | implemented with mocked tests; **not yet run against a real model** |
 | Streamlit dashboard (`app/app.py`) | written; **not yet launched** |
-| MISP, Sophos, reports, incidents | planned |
+| Incident workspace (status, notes, audit trail) | implemented, unit-tested; UI not manually tested |
+| MISP client, IOC model, enrichment, threat-intel panel | implemented with **mocked** tests only; **not tested against a real MISP** |
+| Sophos, reports | planned |
 
 ## Run (Windows PowerShell, from this folder)
 
