@@ -52,7 +52,7 @@ st.dataframe(pd.DataFrame([{
     "time": a.timestamp, "sev": a.severity, "level": a.rule_level, "rule": a.rule_id,
     "description": a.rule_description, "agent": a.agent_name,
     "mitre": ", ".join(a.mitre_ids), "source": a.source} for a in alerts]),
-    use_container_width=True)
+    )
 
 i = st.selectbox("Inspect alert", range(len(alerts)),
                  format_func=lambda n: f"{alerts[n].timestamp} | {alerts[n].rule_description}")
