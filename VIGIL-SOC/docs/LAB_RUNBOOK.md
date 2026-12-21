@@ -21,10 +21,12 @@ Never write passwords or API keys in this file. They live in `.env` and in your 
 ## 2. Ollama (local AI)
 
 ```powershell
-ollama ps
-curl http://localhost:11434/api/tags
+ollama list
+curl.exe http://localhost:11434/api/tags
 ```
-If it is not running, start the Ollama app. Model: `llama3.2:3b`.
+In PowerShell use `curl.exe` (plain `curl` is a different command and shows a warning).
+`ollama ps` showing an empty list is normal: the model loads only when VIGIL's AI Analyst asks for it.
+If `ollama list` fails, start the Ollama app. Model: `llama3.2:3b`.
 
 ## 3. SSH tunnel to the Wazuh indexer (keep this window open)
 
